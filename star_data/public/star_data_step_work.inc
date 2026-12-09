@@ -351,6 +351,8 @@
       real(dp), pointer :: superad_reduction_factor(:) ! only set when use_superad_reduction = .true.
          ! reports effect of superad_reduction.  value = 1d0 for no effect.
 
+      real(dp), pointer, dimension(:)  :: &
+            u_tilda, k_tilda, e_tilda, R0, Ainv
       ! mixing length alpha for MLT (can be set by user and can vary within model)
       real(dp), pointer :: alpha_mlt(:)
 

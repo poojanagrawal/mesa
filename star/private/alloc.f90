@@ -985,6 +985,21 @@
                   action == do_copy_pointers_and_resize) &
                s% alpha_mlt(1:nz) = s% mixing_length_alpha
 
+            call do1(s% u_tilda, c% u_tilda)
+            if (failed('u_tilda')) exit
+
+            call do1(s% k_tilda, c% k_tilda)
+            if (failed('k_tilda')) exit
+
+            call do1(s% e_tilda, c% e_tilda)
+            if (failed('e_tilda')) exit
+
+            call do1(s% Ainv, c% Ainv)
+            if (failed('Ainv')) exit
+
+            call do1(s% R0, c% R0)
+            if (failed('R0')) exit
+
             call do1(s% dvdt_drag, c% dvdt_drag)
             if (failed('dvdt_drag')) exit
 

@@ -465,8 +465,8 @@ contains
       if (s% rotation_flag .and. (s% omega(k) > tiny)) R0 = conv_vel% val / (2* s% omega(k)*Lambda% val)
 
       ! A is the inverse alfven number 
-      if ((trim(s% x_character_ctrl(1))=='magnetic') .or. (trim(s% x_character_ctrl(1))=='magnetorotational')) then
-            select case (trim(s% x_character_ctrl(2)))
+      if ((trim(s% MLT_modification_option)=='magnetic') .or. (trim(s% MLT_modification_option)=='magnetorotational')) then
+            select case (trim(s% B_source))
                case('magnetostrophy') 
                   ! magnetostrophy: lorentz force balances Coriolis; gives maximum B
                   ! modifications to mlt for B field when B is given by magnetostrophy (Astoul et al. 2019)
@@ -480,13 +480,13 @@ contains
                   B2 = s% dynamo_B_r(k)* s% dynamo_B_r(k)+s% dynamo_B_phi(k)*s% dynamo_B_phi(k)
                   A = sqrt(B2/conv_vel% val*conv_vel% val*s% rho(k))   
                case default
-                  print*, 'invalid option for magnetic field'
+                  print*, 'Invalid option for magnetic field'
                   ierr = 1
                   return
             end select
       endif
       
-      select case (trim(s% x_character_ctrl(1)))
+      select case (trim(s% MLT_modification_option))
          case('rotation')
             if (R0>tiny) call rotating_MLT(R0, u_tilda, k_tilda, e_tilda,ierr)   
          case('magnetic')
@@ -507,6 +507,11 @@ contains
                ! R0<tiny or rotation is too small
                if (A> tiny) call magnetic_MLT(A, u_tilda, k_tilda,e_tilda)
             endif
+         case default
+               print*, "invalid MLT_modification_option ", s% MLT_modification_option
+               print*, "Use one of: rotation, magnetic or magnetorotational"
+               ierr = 1
+               return
       end select
 
       if (ierr /= 0) then 
@@ -526,6 +531,7 @@ contains
          else
             gradL = grada
          end if
+         
          gradT = Y_face + gradL
          !  convective efficiency, Gamma from C&G 14.39
          T = get_T_face(s,k)
@@ -535,11 +541,11 @@ contains
          Gamma = Cp*opacity*pow2(rho)*conv_vel*Lambda/(6*crad*clight*pow3(T))
       endif
       
-      s% xtra3_array(k) = u_tilda
-      s% xtra4_array(k) = k_tilda
-      s% xtra5_array(k) = e_tilda
-      s% xtra2_array(k) = A
-      s% xtra6_array(k) = R0
+      s% u_tilda(k) = u_tilda
+      s% k_tilda(k) = k_tilda
+      s% e_tilda(k) = e_tilda
+      s% Ainv(k) = A
+      s% R0(k) = R0
       contains 
 
       subroutine rotating_MLT(R0, u_tilda, k_tilda, e_tilda,ierr1)

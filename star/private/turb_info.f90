@@ -253,19 +253,19 @@
             return
          end if
          
-         s% xtra1_array(k) = mlt_vc_ad% val
-         s% xtra2_array(k) = 0.d0
-         s% xtra3_array(k) = 1.d0
-         s% xtra4_array(k) = 1.d0
-         s% xtra5_array(k) = 1.d0
-         s% xtra6_array(k) = 0.d0
-         if ((s% phase_of_evolution >= phase_ZAMS) .and. (trim(s% x_character_ctrl(1))/='')) then
+         s% u_tilda(k) = 1.d0
+         s% k_tilda(k) = 1.d0  
+         s% e_tilda(k) = 1.d0
+         s% R0(k) = 0.d0
+         s% Ainv(k) = 0.d0
+         
+         if ((s% phase_of_evolution >= phase_ZAMS) .and. (trim(s% MLT_modification_option)/='')) then
             call modify_MLT_vars(s, k,  &
             gradL_composition_term,grada_face_ad,  &
             scale_height_ad, mixing_length_alpha, &
             mixing_type, gradT_ad, Y_face_ad, mlt_vc_ad, D_ad, Gamma_ad, ierr)
 
-            s% alpha_mlt(k) = s% mixing_length_alpha/s% xtra4_array(k) 
+            s% alpha_mlt(k) = s% mixing_length_alpha/ s% k_tilda(k) 
             mixing_length_alpha = s% alpha_mlt(k)
 
          endif

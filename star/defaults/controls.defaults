@@ -2985,6 +2985,29 @@
     conv_premix_dump_snapshots = .false.
 
 
+    ! From Agrawal et al. 2026 and Bessila et al. 2025
+    ! modifications to MLT due to rotation and/or magnetic field
+
+    ! Modifications to MLT to MLT to account for:
+    ! 1) 'rotation' - rotation only
+    ! 2) 'magnetic' - magnetic field only
+    ! 3) 'magnetorotational' - both rotation and magnetic field
+    ! applies only after zams is reached
+
+      MLT_modification_option = ''
+
+
+    ! B_source determines the magnetic field option
+    ! for calculating inverse alfven number
+    ! must be supplied if MLT_modification_option is 'magnetic' or 'magnetorotational'
+    ! Options:
+    ! 1) magnetostrophy: lorentz force balances Coriolis; gives maximum B
+    ! 2) equipartition: lorentz force balances KE of the fluid; gives minimum B
+    ! 3) spruit_taylor use B from spruit taylor dynamo, requires: s% D_ST_factor > 0
+
+      B_source = ''
+
+
    ! Rayleigh Taylor Instability
    ! ____________________________
 

@@ -299,6 +299,9 @@
             superad_reduction_diff_grads_limit, &
             superad_reduction_limit
 
+         character (len=32) :: &
+            MLT_modification_option, B_source
+
       ! mixing parameters
 
          real(dp) :: min_overshoot_q, overshoot_alpha
